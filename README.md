@@ -2,18 +2,18 @@
 
 The server for the Notes App. Express and MongoDB, so notes and users survive a restart.
 
-| Method | Path | What it does | Answers |
-|---|---|---|---|
-| POST | /auth/register | Public. Create an account | 201, 400, 409 |
-| POST | /auth/login | Public. Get a token | 200, 401 |
-| GET | /auth/me | Protected. Who am I | 200, 401 |
-| GET | /notes | All notes. `?pinned=true` for pinned only | 200 |
-| GET | /notes/:id | One note | 200, 404 |
-| POST | /notes | Protected. Add a note. `title` needs 3 characters | 201, 400, 401 |
-| PATCH | /notes/:id | Protected. Change title, body, pinned or category | 200, 400, 401, 403, 404 |
-| PATCH | /notes/:id/pin | Protected. Flip pinned | 200, 400, 401, 403, 404 |
-| DELETE | /notes/:id | Protected. Remove a note | 204, 400, 401, 403, 404 |
-| GET | /stats | Requests counted so far, in total and by method | 200 |
+| Method | Path           | What it does                                      | Answers                 |
+| ------ | -------------- | ------------------------------------------------- | ----------------------- |
+| POST   | /auth/register | Public. Create an account                         | 201, 400, 409           |
+| POST   | /auth/login    | Public. Get a token                               | 200, 401                |
+| GET    | /auth/me       | Protected. Who am I                               | 200, 401                |
+| GET    | /notes         | All notes. `?pinned=true` for pinned only         | 200                     |
+| GET    | /notes/:id     | One note                                          | 200, 404                |
+| POST   | /notes         | Protected. Add a note. `title` needs 3 characters | 201, 400, 401           |
+| PATCH  | /notes/:id     | Protected. Change title, body, pinned or category | 200, 400, 401, 403, 404 |
+| PATCH  | /notes/:id/pin | Protected. Flip pinned                            | 200, 400, 401, 403, 404 |
+| DELETE | /notes/:id     | Protected. Remove a note                          | 204, 400, 401, 403, 404 |
+| GET    | /stats         | Requests counted so far, in total and by method   | 200                     |
 
 ## How a request travels
 
@@ -36,17 +36,17 @@ Live API: _add the Render address here after the first deploy_
 
 Render web service settings:
 
-| Setting | Value |
-|---|---|
-| Root Directory | leave empty, the API is at the top of this repository |
-| Build command | `npm ci` |
-| Start command | `npm start` |
-| Health check path | `/health` |
+| Setting           | Value                                                 |
+| ----------------- | ----------------------------------------------------- |
+| Root Directory    | leave empty, the API is at the top of this repository |
+| Build command     | `npm ci`                                              |
+| Start command     | `npm start`                                           |
+| Health check path | `/health`                                             |
 
-| Variable | What to put in it |
-|---|---|
-| `MONGO_URI` | The Atlas connection string, ending in `/notes-prod`. Never the development database |
-| `JWT_SECRET` | A new one, made with `openssl rand -hex 32`. Not the one from your own computer |
+| Variable     | What to put in it                                                                     |
+| ------------ | ------------------------------------------------------------------------------------- |
+| `MONGO_URI`  | The Atlas connection string, ending in `/notes-prod`. Never the development database  |
+| `JWT_SECRET` | A new one, made with `openssl rand -hex 32`. Not the one from your own computer       |
 | `CLIENT_URL` | The Vercel address of the app, with no slash at the end. Separate several with commas |
 
 Render sets `PORT` itself. The code reads it.
