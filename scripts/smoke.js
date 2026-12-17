@@ -27,17 +27,30 @@ await check("GET /notes is public", 200, "/notes");
 await check("POST /notes without a token", 401, "/notes", send("POST", { title: "Nope" }));
 await check("register", 201, "/auth/register", send("POST", details));
 await check("register same email", 409, "/auth/register", send("POST", details));
-await check("login, wrong password", 401, "/auth/login", send("POST", { ...details, password: "x" }));
+await check(
+  "login, wrong password",
+  401,
+  "/auth/login",
+  send("POST", { ...details, password: "x" }),
+);
 ({ token } = await check("login", 200, "/auth/login", send("POST", details)));
 const me = await check("GET /auth/me", 200, "/auth/me");
-expectTrue("me shows the email and no password", me.email === details.email && !("passwordHash" in me));
+expectTrue(
+  "me shows the email and no password",
+  me.email === details.email && !("passwordHash" in me),
+);
 
 await check("POST /notes short title", 400, "/notes", send("POST", { title: "ab" }));
 const made = await check("POST /notes", 201, "/notes", send("POST", { title: "Smoke test" }));
-expectTrue("note belongs to the user", String(made.ownerId?._id ?? made.ownerId) === String(idOf(me)));
+expectTrue(
+  "note belongs to the user",
+  String(made.ownerId?._id ?? made.ownerId) === String(idOf(me)),
+);
 await check("GET /notes/:id", 200, `/notes/${idOf(made)}`);
 await check("PATCH /notes/:id", 200, `/notes/${idOf(made)}`, send("PATCH", { pinned: true }));
-const unpinned = await check("PATCH /notes/:id/pin", 200, `/notes/${idOf(made)}/pin`, { method: "PATCH" });
+const unpinned = await check("PATCH /notes/:id/pin", 200, `/notes/${idOf(made)}/pin`, {
+  method: "PATCH",
+});
 expectTrue("pin toggles", unpinned.pinned === false);
 await check("PATCH /notes/:id/pin again", 200, `/notes/${idOf(made)}/pin`, { method: "PATCH" });
 const pinned = await check("GET /notes?pinned=true", 200, "/notes?pinned=true");
@@ -47,6 +60,8 @@ await check("GET deleted note", 404, `/notes/${idOf(made)}`);
 await check("GET bad id", 400, "/notes/not-an-id");
 await check("GET /stats", 200, "/stats");
 await check("GET /nothing", 404, "/nothing");
+
+await check("GET /health", 200, "/health");
 
 console.log(failed ? `${failed} failed` : "All routes answered as expected");
 process.exit(failed ? 1 : 0);

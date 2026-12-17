@@ -29,3 +29,34 @@ data/            the database connection
 ```
 
 Run it: `npm install`, copy `.env.example` to `.env` and fill in `JWT_SECRET` and `MONGO_URI` (a free Atlas cluster or a local MongoDB), `npm run dev`, then `npm run smoke` in a second terminal.
+
+## Deployment
+
+Live API: _add the Render address here after the first deploy_
+
+Render web service settings:
+
+| Setting | Value |
+|---|---|
+| Root Directory | leave empty, the API is at the top of this repository |
+| Build command | `npm ci` |
+| Start command | `npm start` |
+| Health check path | `/health` |
+
+| Variable | What to put in it |
+|---|---|
+| `MONGO_URI` | The Atlas connection string, ending in `/notes-prod`. Never the development database |
+| `JWT_SECRET` | A new one, made with `openssl rand -hex 32`. Not the one from your own computer |
+| `CLIENT_URL` | The Vercel address of the app, with no slash at the end. Separate several with commas |
+
+Render sets `PORT` itself. The code reads it.
+
+Checklist before and after a deploy:
+
+- [ ] `npm start` works locally
+- [ ] `git ls-files | grep .env` shows only `.env.example`
+- [ ] All three variables are set on Render
+- [ ] Atlas Network Access lets Render in
+- [ ] `/health` answers `"database": "connected"`
+- [ ] `API_URL=<live address> npm run smoke` passes
+- [ ] `SEED_EMAIL=... SEED_PASSWORD=... npm run seed`, run once with the production `MONGO_URI`, added the sample data

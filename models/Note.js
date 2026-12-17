@@ -8,7 +8,7 @@ const noteSchema = new mongoose.Schema(
     category: { type: String, enum: ["personal", "study", "work"], default: "personal" },
     ownerId: { type: mongoose.Schema.Types.ObjectId, ref: "User", required: true },
   },
-  { timestamps: true }
+  { timestamps: true },
 );
 
 export default mongoose.model("Note", noteSchema);
