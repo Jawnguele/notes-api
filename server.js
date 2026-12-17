@@ -1,8 +1,10 @@
+import "dotenv/config";
 import express from "express";
 import cors from "cors";
 import { logger } from "./middleware/logger.js";
 import { countRequests, getStats } from "./middleware/stats.js";
 import { notFound, errorHandler } from "./middleware/errors.js";
+import authRouter from "./routes/auth.js";
 import notesRouter from "./routes/notes.js";
 
 const app = express();
@@ -14,6 +16,7 @@ app.use(logger);
 app.use(countRequests);
 
 app.get("/stats", getStats);
+app.use("/auth", authRouter);
 app.use("/notes", notesRouter);
 
 app.use(notFound);

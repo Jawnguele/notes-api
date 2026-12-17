@@ -11,7 +11,13 @@ export function getNote(req, res) {
 
 export function createNote(req, res) {
   const { title, body = "", pinned = false } = req.body;
-  const note = { id: db.nextNoteId++, title: title.trim(), body, pinned: Boolean(pinned) };
+  const note = {
+    id: db.nextNoteId++,
+    title: title.trim(),
+    body,
+    pinned: Boolean(pinned),
+    ownerId: req.user.id,
+  };
   db.notes.push(note);
   res.status(201).json(note);
 }
