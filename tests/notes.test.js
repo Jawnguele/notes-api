@@ -46,6 +46,14 @@ describe("notes", () => {
     expect((await api.post("/notes").set(auth).send({ title: "ab" })).status).toBe(400);
   });
 
+  it("gives the same plain sentence when an edit makes the title too short", async () => {
+    const token = await getToken();
+    const note = await makeNote(token);
+    const res = await api.patch(`/notes/${note._id}`).set(as(token)).send({ title: "ab" });
+    expect(res.status).toBe(400);
+    expect(res.body.error).toBe("Title must be at least 3 characters");
+  });
+
   it("flips the pin", async () => {
     const token = await getToken();
     const note = await makeNote(token);
