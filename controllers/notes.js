@@ -10,12 +10,13 @@ export function getNote(req, res) {
 }
 
 export function createNote(req, res) {
-  const { title, body = "", pinned = false } = req.body;
+  const { title, body = "", pinned = false, category = "personal" } = req.body;
   const note = {
     id: db.nextNoteId++,
     title: title.trim(),
     body,
     pinned: Boolean(pinned),
+    category,
     ownerId: req.user.id,
   };
   db.notes.push(note);
@@ -23,10 +24,11 @@ export function createNote(req, res) {
 }
 
 export function updateNote(req, res) {
-  const { title, body, pinned } = req.body;
+  const { title, body, pinned, category } = req.body;
   if (title !== undefined) req.note.title = title;
   if (body !== undefined) req.note.body = body;
   if (pinned !== undefined) req.note.pinned = Boolean(pinned);
+  if (category !== undefined) req.note.category = category;
   res.json(req.note);
 }
 
