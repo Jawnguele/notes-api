@@ -1,6 +1,7 @@
 import express from "express";
 import cors from "cors";
 import { logger } from "./middleware/logger.js";
+import { validateNote } from "./middleware/validateNote.js";
 
 const app = express();
 const PORT = process.env.PORT || 4000;
@@ -29,11 +30,8 @@ app.get("/notes/:id", (req, res) => {
   res.json(note);
 });
 
-app.post("/notes", (req, res) => {
+app.post("/notes", validateNote, (req, res) => {
   const { title, body = "", pinned = false } = req.body;
-  if (typeof title !== "string" || title.trim().length < 3) {
-    return res.status(400).json({ error: "Title must be at least 3 characters" });
-  }
   const note = { id: nextId++, title: title.trim(), body, pinned: Boolean(pinned) };
   notes.push(note);
   res.status(201).json(note);
