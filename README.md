@@ -60,3 +60,10 @@ Checklist before and after a deploy:
 - [ ] `/health` answers `"database": "connected"`
 - [ ] `API_URL=<live address> npm run smoke` passes
 - [ ] `SEED_EMAIL=... SEED_PASSWORD=... npm run seed`, run once with the production `MONGO_URI`, added the sample data
+
+## Tests
+
+1. Set `MONGO_URI_TEST` in `.env` to a database whose name ends in `-test`, for example `/notes-test`. The tests empty it, and refuse to run on any other name.
+2. `npm test`
+
+They cover: Logging in, adding, pinning, listing and deleting notes, every kind of bad input, and that nobody can touch another person's note.
