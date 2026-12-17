@@ -1,11 +1,13 @@
 import express from "express";
 import cors from "cors";
+import { logger } from "./middleware/logger.js";
 
 const app = express();
 const PORT = process.env.PORT || 4000;
 
 app.use(cors());
 app.use(express.json());
+app.use(logger);
 
 let notes = [
   { id: 1, title: "Buy groceries", body: "Rice, tomatoes and onions", pinned: true },
