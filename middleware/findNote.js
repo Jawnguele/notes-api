@@ -1,9 +1,13 @@
-import { db } from "../data/db.js";
+import mongoose from "mongoose";
+import Note from "../models/Note.js";
+import { asyncHandler } from "./asyncHandler.js";
 
-// Looks the note up once, so GET one, PATCH and DELETE do not repeat it.
-export function findNote(req, res, next) {
-  const note = db.notes.find((n) => n.id === Number(req.params.id));
+export const findNote = asyncHandler(async (req, res, next) => {
+  if (!mongoose.isValidObjectId(req.params.id)) {
+    return res.status(400).json({ error: "That id is not valid" });
+  }
+  const note = await Note.findById(req.params.id);
   if (!note) return res.status(404).json({ error: "Note not found" });
   req.note = note;
   next();
-}
+});

@@ -37,10 +37,14 @@ const made = await check("POST /notes", 201, "/notes", send("POST", { title: "Sm
 expectTrue("note belongs to the user", String(made.ownerId?._id ?? made.ownerId) === String(idOf(me)));
 await check("GET /notes/:id", 200, `/notes/${idOf(made)}`);
 await check("PATCH /notes/:id", 200, `/notes/${idOf(made)}`, send("PATCH", { pinned: true }));
+const unpinned = await check("PATCH /notes/:id/pin", 200, `/notes/${idOf(made)}/pin`, { method: "PATCH" });
+expectTrue("pin toggles", unpinned.pinned === false);
+await check("PATCH /notes/:id/pin again", 200, `/notes/${idOf(made)}/pin`, { method: "PATCH" });
 const pinned = await check("GET /notes?pinned=true", 200, "/notes?pinned=true");
 expectTrue("pinned filter", pinned.length > 0 && pinned.every((n) => n.pinned));
 await check("DELETE /notes/:id", 204, `/notes/${idOf(made)}`, { method: "DELETE" });
 await check("GET deleted note", 404, `/notes/${idOf(made)}`);
+await check("GET bad id", 400, "/notes/not-an-id");
 await check("GET /stats", 200, "/stats");
 await check("GET /nothing", 404, "/nothing");
 
