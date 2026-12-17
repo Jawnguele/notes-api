@@ -1,6 +1,14 @@
 import Note from "../models/Note.js";
 import { asyncHandler } from "../middleware/asyncHandler.js";
 
+// Only these may be changed by a request. ownerId is not one of them.
+const EDITABLE = ["title", "body", "pinned", "category"];
+
+const pickEditable = (body) =>
+  Object.fromEntries(
+    EDITABLE.filter((key) => body[key] !== undefined).map((key) => [key, body[key]]),
+  );
+
 export const listNotes = asyncHandler(async (req, res) => {
   const filter = req.query.pinned === "true" ? { pinned: true } : {};
   res.json(await Note.find(filter).sort({ pinned: -1, createdAt: -1 }));
@@ -11,17 +19,12 @@ export function getNote(req, res) {
 }
 
 export const createNote = asyncHandler(async (req, res) => {
-  const { title, body, pinned, category } = req.body;
-  const note = await Note.create({ title, body, pinned, category, ownerId: req.user.id });
+  const note = await Note.create({ ...pickEditable(req.body), ownerId: req.user.id });
   res.status(201).json(note);
 });
 
 export const updateNote = asyncHandler(async (req, res) => {
-  const { title, body, pinned, category } = req.body;
-  if (title !== undefined) req.note.title = title;
-  if (body !== undefined) req.note.body = body;
-  if (pinned !== undefined) req.note.pinned = pinned;
-  if (category !== undefined) req.note.category = category;
+  req.note.set(pickEditable(req.body));
   res.json(await req.note.save());
 });
 

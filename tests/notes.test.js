@@ -54,6 +54,14 @@ describe("notes", () => {
     expect(res.body.error).toBe("Title must be at least 3 characters");
   });
 
+  it("changes only what was sent, and never the owner", async () => {
+    const token = await getToken();
+    const note = await makeNote(token, { body: "Milk" });
+    const change = { title: "New title", ownerId: UNKNOWN_ID };
+    const res = await api.patch(`/notes/${note._id}`).set(as(token)).send(change);
+    expect(res.body).toMatchObject({ title: "New title", body: "Milk", ownerId: note.ownerId });
+  });
+
   it("flips the pin", async () => {
     const token = await getToken();
     const note = await makeNote(token);
