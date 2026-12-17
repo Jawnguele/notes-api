@@ -31,6 +31,8 @@ await check("GET deleted note", 404, `/notes/${made.id}`);
 await check("PATCH unknown id", 404, "/notes/9999", send("PATCH", { pinned: true }));
 await check("DELETE unknown id", 404, "/notes/9999", { method: "DELETE" });
 
+const stats = await check("GET /stats", 200, "/stats");
+if (!(stats.total > 0)) failed++;
 await check("GET /nothing", 404, "/nothing");
 
 console.log(failed ? `${failed} failed` : "All routes answered as expected");

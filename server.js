@@ -1,6 +1,7 @@
 import express from "express";
 import cors from "cors";
 import { logger } from "./middleware/logger.js";
+import { countRequests, getStats } from "./middleware/stats.js";
 import { notFound, errorHandler } from "./middleware/errors.js";
 import notesRouter from "./routes/notes.js";
 
@@ -10,7 +11,9 @@ const PORT = process.env.PORT || 4000;
 app.use(cors());
 app.use(express.json());
 app.use(logger);
+app.use(countRequests);
 
+app.get("/stats", getStats);
 app.use("/notes", notesRouter);
 
 app.use(notFound);
