@@ -32,7 +32,7 @@ Run it: `npm install`, copy `.env.example` to `.env` and fill in `JWT_SECRET` an
 
 ## Deployment
 
-Live API: _add the Render address here after the first deploy_
+Live API: https://notes-api-kzur.onrender.com (free plan: the first request after 15 quiet minutes takes about a minute)
 
 Render web service settings:
 
