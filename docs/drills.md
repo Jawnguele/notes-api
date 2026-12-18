@@ -1,0 +1,10 @@
+# Failure drills on the live app
+
+Run on 18 December 2026 against the live API (Render, https://notes-api-kzur.onrender.com) and the live app (Vercel, https://notes-app-omega-ochre.vercel.app).
+
+| #   | What was broken                                                   | What the browser showed                                                                                                                            | What the logs or the API said                                                                     | Recovery                                                                                                           |
+| --- | ----------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| 1   | Set `CLIENT_URL` on Render to `https://wrong-address.example.com` | From the live app, every request failed with `TypeError: Failed to fetch`. The console said the answer had no `Access-Control-Allow-Origin` header | The Render log kept showing `GET /health 200`. The answer allowed only the wrong address          | Set `CLIENT_URL` back to the Vercel address and redeployed. `/health` answered the app again, `ok` and `connected` |
+| 2   | Sent a request with an old, badly signed login token              | Not seen in the app (no live account was used). The app drops a token when the server answers 401 (`src/context/AuthContext.jsx`)                  | `POST /notes 401` and `GET /auth/me 401`, both with `Your login has expired. Please log in again` | Nothing to fix. People log in again                                                                                |
+
+What drill 1 shows: the server can look healthy in its own log while every browser request fails. When that happens, check `CLIENT_URL` first.
